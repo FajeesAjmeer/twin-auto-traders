@@ -1,33 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://twin-auto-traders.vercel.app/</loc>
-    <lastmod>2026-10-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://www.twinautotraders.com/</loc>
   </url>
   <url>
-    <loc>https://twin-auto-traders.vercel.app/products</loc>
-    <lastmod>2026-10-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://www.twinautotraders.com/products</loc>
   </url>
   <url>
-    <loc>https://twin-auto-traders.vercel.app/about</loc>
-    <lastmod>2026-10-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://www.twinautotraders.com/about</loc>
   </url>
   <url>
-    <loc>https://twin-auto-traders.vercel.app/support</loc>
-    <lastmod>2026-10-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://www.twinautotraders.com/support</loc>
   </url>
   <url>
-    <loc>https://twin-auto-traders.vercel.app/contact</loc>
-    <lastmod>2026-10-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://www.twinautotraders.com/contact</loc>
+  </url>
+  <url>
+    <loc>https://www.twinautotraders.com/privacy</loc>
+  </url>
+  <url>
+    <loc>https://www.twinautotraders.com/terms</loc>
   </url>
 </urlset>

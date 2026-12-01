@@ -14,37 +14,50 @@
          browser user always sees the current route's own tags). -->
     <meta property="og:title" content="Twin Auto Traders | Genuine Japanese Auto Parts in Sri Lanka" />
     <meta property="og:description" content="Your trusted source for quality Japanese car spare parts, EV components, and vehicle accessories in Kalmunai, Sri Lanka." />
-    <meta property="og:image" content="https://twin-auto-traders.vercel.app/og-image.jpg" />
+    <meta property="og:image" content="https://www.twinautotraders.com/og-image.jpg" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_LK" />
     <meta property="og:site_name" content="Twin Auto Traders" />
-    <meta property="og:url" content="https://twin-auto-traders.vercel.app/" />
+    <meta property="og:url" content="https://www.twinautotraders.com/" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Twin Auto Traders | Genuine Japanese Auto Parts in Sri Lanka" />
     <meta name="twitter:description" content="Your trusted source for quality Japanese car spare parts, EV components, and vehicle accessories in Kalmunai, Sri Lanka." />
-    <meta name="twitter:image" content="https://twin-auto-traders.vercel.app/og-image.jpg" />
+    <meta name="twitter:image" content="https://www.twinautotraders.com/og-image.jpg" />
 
-    <!-- Canonical: must match the live production domain. If a custom
-         domain (e.g. twinautotraders.lk) is ever connected in Vercel,
-         update SITE_URL in src/config/seo.ts AND this line together. -->
-    <link rel="canonical" href="https://twin-auto-traders.vercel.app/" />
+    <!-- Canonical: must match the live production domain
+         (www.twinautotraders.com). If the domain ever changes, update
+         SITE_URL in src/config/seo.ts AND the static URLs in this file,
+         public/robots.txt and public/sitemap.xml together. -->
+    <link rel="canonical" href="https://www.twinautotraders.com/" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Organization structured data: static, identical on every route, so
-         it lives here rather than being injected per-page by JS. Only
-         fields we can actually verify are included — no invented address,
-         ratings, or hours. -->
+    <!-- WebSite structured data: tells search engines the preferred site
+         name. Static and identical on every route. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Twin Auto Traders",
+        "url": "https://www.twinautotraders.com/"
+      }
+    </script>
+
+    <!-- Organization structured data (AutoPartsStore is a schema.org
+         subtype of Organization/LocalBusiness): static, identical on every
+         route, so it lives here rather than being injected per-page by JS.
+         Only fields we can actually verify are included — no invented
+         address, ratings, or hours. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "AutoPartsStore",
         "name": "Twin Auto Traders",
-        "url": "https://twin-auto-traders.vercel.app/",
-        "logo": "https://twin-auto-traders.vercel.app/og-image.jpg",
-        "image": "https://twin-auto-traders.vercel.app/og-image.jpg",
+        "url": "https://www.twinautotraders.com/",
+        "logo": "https://www.twinautotraders.com/favicon.png",
+        "image": "https://www.twinautotraders.com/og-image.jpg",
         "telephone": "+94740505718",
         "email": "twinautotraders@gmail.com",
         "address": {

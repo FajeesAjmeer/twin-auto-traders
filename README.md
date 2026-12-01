@@ -2,7 +2,7 @@
 
 Website for Twin Auto Traders, a Japanese auto spare parts business in Sri Lanka.
 
-**Live:** https://twin-auto-traders.vercel.app
+**Live:** https://www.twinautotraders.com
 
 ## Features
 

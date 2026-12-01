@@ -1,11 +1,14 @@
 /**
  * Single source of truth for the site's production URL and shared SEO
- * defaults. Centralised here so that if a custom domain is connected
- * later (e.g. twinautotraders.lk), it only needs to change in one place
- * instead of being hunted down across index.html, the sitemap, and every
- * page's canonical/OG tags.
+ * defaults (used by usePageMeta for every page's canonical/OG tags).
+ *
+ * The canonical production host is www.twinautotraders.com. The apex
+ * domain and the old twin-auto-traders.vercel.app domain 308-redirect to
+ * it at the Vercel domain level. If the domain ever changes again, update
+ * this AND the static copies in index.html, public/robots.txt and
+ * public/sitemap.xml (those can't import from here).
  */
-export const SITE_URL = "https://twin-auto-traders.vercel.app";
+export const SITE_URL = "https://www.twinautotraders.com";
 
 export const SITE_NAME = "Twin Auto Traders";
 

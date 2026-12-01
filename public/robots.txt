@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://twin-auto-traders.vercel.app/sitemap.xml
+Sitemap: https://www.twinautotraders.com/sitemap.xml
