@@ -11,18 +11,22 @@ const BUSINESS_EMAIL = "twinautotraders@gmail.com";
 const BUSINESS_PHONE = "+94740505718";
 const WHATSAPP_URL = "https://wa.me/94740505718";
 const MAP_URL = "https://www.google.com/maps/search/?api=1&query=Kalmunai%2C%20Sri%20Lanka";
-// Paste a Google Maps "Share → Embed a map" src in VITE_GOOGLE_MAPS_EMBED_URL.
-// Until a valid embed is configured, show the location link rather than the
-// previously rejected pb parameter. Never invent an exact storefront pin.
-const readMapEmbed = (): string | null => {
+// Keyless Google Maps embed centred on Kalmunai. It marks the town, not the
+// exact storefront: to pin the shop itself, set VITE_GOOGLE_MAPS_EMBED_URL to
+// the src from Google Maps "Share → Embed a map" (a /maps/embed?pb=… URL).
+const DEFAULT_MAP_EMBED = "https://www.google.com/maps?q=Kalmunai%2C%20Sri%20Lanka&z=15&hl=en&output=embed";
+// Paste the exact shop embed src here (Google Maps → Share → Embed a map →
+// copy only the src="…" value). Leave empty to show the Kalmunai town map.
+const SHOP_MAP_EMBED = "";
+const readMapEmbed = (): string => {
   try {
-    const url = new URL(import.meta.env.VITE_GOOGLE_MAPS_EMBED_URL || "");
+    const url = new URL(SHOP_MAP_EMBED || import.meta.env.VITE_GOOGLE_MAPS_EMBED_URL || "");
     if (url.protocol === "https:" && url.hostname === "www.google.com" &&
         url.pathname === "/maps/embed" && url.searchParams.get("pb")) return url.href;
   } catch {
-    // No map configured.
+    // Not configured: use the default below.
   }
-  return null;
+  return DEFAULT_MAP_EMBED;
 };
 const MAP_EMBED = readMapEmbed();
 
@@ -77,7 +81,7 @@ const Contact = () => {
       <main className="twin-contact-main">
         <div className="twin-shell">
           <section className="twin-contact-intro" aria-labelledby="contact-heading">
-            <h1 id="contact-heading">GET IN <span>TOUCH.</span></h1>
+            <h1 id="contact-heading">CONTACT <span>US</span></h1>
             <p>Looking for a specific Japanese vehicle part or need help with your order? Our team in Kalmunai is here to help.</p>
           </section>
           <div className="twin-contact-layout">
@@ -138,7 +142,7 @@ const Contact = () => {
               <section className="twin-contact-card twin-contact-map" aria-labelledby="map-heading">
                 <div className="twin-contact-map-header">
                   <h2 id="map-heading"><MapPin size={16} aria-hidden="true"/> Find us</h2>
-                  <a href={MAP_URL} target="_blank" rel="noopener noreferrer">Open Maps <ArrowUpRight size={15} aria-hidden="true"/></a>
+                  <a href={MAP_URL} target="_blank" rel="noopener noreferrer">Open in Google Maps <ArrowUpRight size={15} aria-hidden="true"/></a>
                 </div>
                 {MAP_EMBED ? (
                   <iframe title="Map of Kalmunai, Sri Lanka" src={MAP_EMBED} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"/>

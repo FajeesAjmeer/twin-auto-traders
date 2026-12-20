@@ -91,7 +91,7 @@
 .twin-contact-map-header h2 svg { color: #86baff; }
 .twin-contact-map-header a { color: #a7ceff; display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; }
 .twin-contact-map-header a:hover { text-decoration: underline; }
-.twin-contact-map iframe { display: block; width: 100%; height: 220px; border: 0; background: #161f2b; filter: grayscale(1) invert(.88) hue-rotate(180deg) contrast(.96); }
+.twin-contact-map iframe { display: block; width: 100%; height: 320px; border: 0; background: #161f2b; }
 .twin-contact-map>p { color: #aebfd1; padding: 12px 19px; font-size: 12px; }
 .twin-contact-page .twin-footer { background: #0d141e; color: #e3ebf4; border-color: #334052; }
 .twin-contact-page .twin-footer .text-muted-foreground { color: #a7b7ca; }
