@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-import logo from "@/assets/logo-ta.png";
-const navLinks = [
+import logo from "@/assets/twin-brand-mark.webp";
+
+const links = [
   { name: "Home", path: "/" },
   { name: "Japanese Parts", path: "/products" },
   { name: "Future Mobility", path: "/#future-mobility" },
@@ -12,102 +12,45 @@ const navLinks = [
   { name: "Contact", path: "/contact" },
 ];
 
-const WHATSAPP_NUMBER = "94740505718"; // wa.me needs country code, no + or spaces
-
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [overHero, setOverHero] = useState(true);
   const location = useLocation();
-
-  const isActive = (path: string) => location.pathname === path;
-
+  const isActive = (path: string) => path === location.pathname + location.hash || (path !== "/" && !path.includes("#") && path === location.pathname);
+  useEffect(() => { setOpen(false); }, [location.pathname, location.hash, location.search]);
+  useEffect(() => {
+    const update = () => {
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      const hero = document.querySelector(".twin-cinematic");
+      setOverHero(Boolean(hero && hero.getBoundingClientRect().bottom > 115));
+      setProgress(distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0);
+    };
+    update();
+    window.addEventListener("scroll", update, {passive:true});
+    window.addEventListener("resize", update);
+    return () => { window.removeEventListener("scroll",update); window.removeEventListener("resize",update); };
+  }, []);
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16 md:h-20">
-                   {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <img
-              src={logo}
-              alt="Twin Auto Traders"
-              className="h-8 md:h-10 w-auto object-contain"
-            />
+    <>
+      <div className="twin-progress" aria-hidden="true" style={{transform: `scaleX(${progress})`}}/>
+      <header className={`twin-header ${(location.pathname === "/" && overHero) || location.pathname === "/contact" ? "twin-header-on-video" : ""}`}>
+        <nav className="twin-nav" aria-label="Main navigation">
+          <Link to="/" className="twin-brand" aria-label="Twin Auto Traders home">
+            <span className="twin-brand-emblem" style={{ maskImage: `url(${logo})` }} aria-hidden="true" />
           </Link>
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`font-medium transition-colors duration-200 ${
-                  isActive(link.path)
-                    ? "text-primary"
-                    : "text-foreground hover:text-primary"
-                }`}
-              >
-                {link.name}
-              </Link>
-            ))}
+          <div className="twin-nav-links">
+            {links.map(link=><Link key={link.path} to={link.path} aria-current={isActive(link.path) ? "page" : undefined} className={isActive(link.path) ? "active" : ""}>{link.name}</Link>)}
           </div>
-
-          {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-3">
-            <Button variant="whatsapp" size="lg" asChild>
-              <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsAppIcon className="w-4 h-4" />
-                WhatsApp Us
-              </a>
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-foreground"
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="md:hidden py-4 border-t border-border animate-fade-in">
-            <div className="flex flex-col gap-2">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  onClick={() => setIsOpen(false)}
-                  className={`py-3 px-4 rounded-lg font-medium transition-colors ${
-                    isActive(link.path)
-                      ? "bg-primary text-primary-foreground"
-                      : "text-foreground hover:bg-secondary"
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              ))}
-              <div className="pt-4 px-4">
-                <Button variant="whatsapp" size="lg" className="w-full" asChild>
-                  <a
-                    href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <WhatsAppIcon className="w-4 h-4" />
-                    WhatsApp Us
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    </nav>
+          <a className="twin-nav-contact" href="https://wa.me/94740505718" target="_blank" rel="noopener noreferrer"><WhatsAppIcon className="w-4 h-4"/> WhatsApp <ArrowUpRight size={14}/></a>
+          <button type="button" className="twin-menu-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="twin-mobile-navigation" onClick={()=>setOpen(v=>!v)}>{open ? <X/> : <Menu/>}</button>
+          {open && <div className="twin-mobile-nav" id="twin-mobile-navigation">
+            {links.map(link=><Link key={link.path} to={link.path} aria-current={isActive(link.path) ? "page" : undefined} onClick={()=>setOpen(false)}>{link.name}<ArrowUpRight size={16}/></Link>)}
+            <a href="https://wa.me/94740505718" target="_blank" rel="noopener noreferrer" onClick={()=>setOpen(false)}><WhatsAppIcon className="w-4 h-4"/> WhatsApp us</a>
+          </div>}
+        </nav>
+      </header>
+    </>
   );
 };
 

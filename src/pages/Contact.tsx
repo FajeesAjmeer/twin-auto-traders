@@ -1,180 +1,161 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import WhatsAppFloat from "@/components/WhatsAppFloat";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { ArrowUpRight, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { useState } from "react";
 import { toast } from "sonner";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import "./Contact.css";
 
 const BUSINESS_EMAIL = "twinautotraders@gmail.com";
+const BUSINESS_PHONE = "+94740505718";
+const WHATSAPP_URL = "https://wa.me/94740505718";
+const MAP_URL = "https://www.google.com/maps/search/?api=1&query=Kalmunai%2C%20Sri%20Lanka";
+// Paste a Google Maps "Share → Embed a map" src in VITE_GOOGLE_MAPS_EMBED_URL.
+// Until a valid embed is configured, show the location link rather than the
+// previously rejected pb parameter. Never invent an exact storefront pin.
+const readMapEmbed = (): string | null => {
+  try {
+    const url = new URL(import.meta.env.VITE_GOOGLE_MAPS_EMBED_URL || "");
+    if (url.protocol === "https:" && url.hostname === "www.google.com" &&
+        url.pathname === "/maps/embed" && url.searchParams.get("pb")) return url.href;
+  } catch {
+    // No map configured.
+  }
+  return null;
+};
+const MAP_EMBED = readMapEmbed();
 
 const Contact = () => {
   usePageMeta({
     title: "Contact Us | Twin Auto Traders",
-    description:
-      "Get in touch with Twin Auto Traders in Kalmunai, Sri Lanka — call, WhatsApp, or email us for genuine Japanese auto parts.",
+    description: "Get in touch with Twin Auto Traders in Kalmunai, Sri Lanka — call, WhatsApp, or email us for Japanese auto parts and enquiries.",
     path: "/contact",
   });
 
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState({
+    name: "", email: "", phone: "", topic: "General enquiry", message: "",
+  });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      toast.error("Please fill all fields");
+    const { name, email, phone, topic, message } = formData;
+    const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    const viaWhatsApp = submitter?.value === "whatsapp";
+    if (!name.trim() || !message.trim()) {
+      toast.error("Please fill in your name and message.");
       return;
     }
-    const subject = encodeURIComponent(`Website enquiry from ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    );
-    window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
+    if (!viaWhatsApp && !email.trim()) {
+      toast.error("Please enter your email address to send an email enquiry.");
+      e.currentTarget.querySelector<HTMLInputElement>("#email")?.focus();
+      return;
+    }
+
+    const lines = [
+      `Name: ${name.trim()}`,
+      email.trim() && `Email: ${email.trim()}`,
+      phone.trim() && `Phone / WhatsApp: ${phone.trim()}`,
+      `Enquiry type: ${topic}`,
+    ].filter(Boolean);
+    const body = lines.join("\n") + "\n\n" + message.trim();
+    if (viaWhatsApp) {
+      window.open(`${WHATSAPP_URL}?text=${encodeURIComponent("Hi Twin Auto Traders,\n" + body)}`, "_blank", "noopener,noreferrer");
+    } else {
+      const subject = encodeURIComponent(`${topic} — ${name.trim()}`);
+      window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${encodeURIComponent(body)}`;
+    }
   };
 
   return (
-    <div className="min-h-screen">
+    <div className="twin-contact-page min-h-screen">
       <Navbar />
-      <main className="pt-20">
-        <section className="py-20 hero-gradient">
-          <div className="container mx-auto px-4">
-            <div className="max-w-3xl">
-              <span className="text-primary font-semibold uppercase tracking-wider text-sm">Contact Us</span>
-              <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mt-2 mb-6">
-                Get in <span className="text-gradient">Touch</span>
-              </h1>
-              <p className="text-xl text-muted-foreground">
-                Have questions or need help finding a specific part? We're here to assist you.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className="py-20 bg-secondary">
-          <div className="container mx-auto px-4">
-            <div className="grid lg:grid-cols-2 gap-12">
-              <div>
-                <h2 className="font-heading text-3xl font-bold mb-8">Contact Information</h2>
-                <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <Phone className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold mb-1">Phone</h3>
-                      <a href="tel:+94740505718" className="text-muted-foreground hover:text-primary transition-colors">
-                        +94 740 505 718
-                      </a>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-[hsl(142,70%,45%)]/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <WhatsAppIcon className="w-6 h-6 text-[hsl(142,70%,45%)]" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold mb-1">WhatsApp</h3>
-                      <a href="https://wa.me/94740505718" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-                        Click to chat on WhatsApp
-                      </a>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <Mail className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold mb-1">Email</h3>
-                      <a href="mailto:twinautotraders@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">
-                        twinautotraders@gmail.com
-                      </a>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold mb-1">Address</h3>
-                      <p className="text-muted-foreground">Kalmunai, Sri Lanka</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <Clock className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold mb-1">Business Hours</h3>
-                      <p className="text-muted-foreground">
-                        Mon – Sat: 10:00 AM – 6:00 PM<br />Sunday: Closed
-                      </p>
-                    </div>
-                  </div>
+      <main className="twin-contact-main">
+        <div className="twin-shell">
+          <section className="twin-contact-intro" aria-labelledby="contact-heading">
+            <h1 id="contact-heading">GET IN <span>TOUCH.</span></h1>
+            <p>Looking for a specific Japanese vehicle part or need help with your order? Our team in Kalmunai is here to help.</p>
+          </section>
+          <div className="twin-contact-layout">
+            <section className="twin-contact-card twin-contact-form-card" aria-labelledby="enquiry-heading">
+              <h2 id="enquiry-heading">Send an enquiry</h2>
+              <p className="twin-contact-note"><Mail size={16} aria-hidden="true"/> Send by WhatsApp or open your email app with your enquiry prefilled.</p>
+              <form onSubmit={handleSubmit} className="twin-contact-form">
+                <div className="twin-contact-field">
+                  <label htmlFor="name">Full name <span>*</span></label>
+                  <input id="name" name="name" autoComplete="name" placeholder="Your name" maxLength={100} required value={formData.name} onChange={handleChange}/>
                 </div>
-                <div className="flex flex-wrap gap-4 mt-8">
-                  <Button variant="hero" size="lg" asChild>
-                    <a href="tel:+94740505718"><Phone className="w-4 h-4" />Call Now</a>
-                  </Button>
-                  <Button variant="whatsapp" size="lg" asChild>
-                    <a href="https://wa.me/94740505718" target="_blank" rel="noopener noreferrer">
-                      <WhatsAppIcon className="w-4 h-4" />WhatsApp
-                    </a>
-                  </Button>
+                <div className="twin-contact-field">
+                  <label htmlFor="email">Email address (for email enquiries)</label>
+                  <input id="email" name="email" type="email" autoComplete="email" placeholder="name@example.com" maxLength={150} value={formData.email} onChange={handleChange}/>
                 </div>
-              </div>
-
-              <div className="bg-card rounded-2xl p-8 card-shadow">
-                <h2 className="font-heading text-2xl font-bold mb-2">Send us a Message</h2>
-                <p className="text-sm text-muted-foreground mb-6 flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-primary" />
-                  Opens your email app, addressed to us
-                </p>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="space-y-2">
-                    <Label htmlFor="name">Name *</Label>
-                    <Input id="name" name="name" placeholder="Your name" value={formData.name} onChange={handleChange} />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Email *</Label>
-                    <Input id="email" name="email" type="email" placeholder="you@example.com" value={formData.email} onChange={handleChange} />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="message">Message *</Label>
-                    <Textarea id="message" name="message" placeholder="Tell us about the parts you need..." rows={5} value={formData.message} onChange={handleChange} />
-                  </div>
-                  <Button type="submit" variant="hero" size="lg" className="w-full">
-                    <Mail className="w-4 h-4" />
-                    Send Message
-                  </Button>
-                </form>
-              </div>
-            </div>
+                <div className="twin-contact-field">
+                  <label htmlFor="phone">Phone / WhatsApp</label>
+                  <input id="phone" name="phone" type="tel" autoComplete="tel" placeholder="+94 XX XXX XXXX" maxLength={40} value={formData.phone} onChange={handleChange}/>
+                </div>
+                <div className="twin-contact-field">
+                  <label htmlFor="topic">Enquiry type</label>
+                  <select id="topic" name="topic" value={formData.topic} onChange={handleChange}>
+                    <option>General enquiry</option>
+                    <option>Japanese vehicle parts</option>
+                    <option>Motorcycle parts</option>
+                    <option>Vehicle accessories</option>
+                    <option>Future mobility / EV</option>
+                    <option>Custom or bulk order</option>
+                    <option>Order support</option>
+                  </select>
+                </div>
+                <div className="twin-contact-field twin-contact-wide">
+                  <label htmlFor="message">Message <span>*</span></label>
+                  <textarea id="message" name="message" rows={6} placeholder="Tell us the vehicle make, model, part number (if known), and how we can help…" maxLength={1500} required value={formData.message} onChange={handleChange}/>
+                </div>
+                <div className="twin-contact-actions twin-contact-wide">
+                  <button className="twin-contact-button twin-contact-submit" type="submit" name="channel" value="email"><Send size={17} aria-hidden="true"/> Send by email <ArrowUpRight size={16} aria-hidden="true"/></button>
+                  <button className="twin-contact-button twin-contact-chat" type="submit" name="channel" value="whatsapp"><WhatsAppIcon className="w-4 h-4"/> Send on WhatsApp</button>
+                </div>
+              </form>
+            </section>
+            <aside className="twin-contact-aside" aria-label="Contact details and location">
+              <section className="twin-contact-card twin-contact-details" aria-labelledby="details-heading">
+                <h2 id="details-heading">Our contact details</h2>
+                <dl className="twin-contact-list">
+                  <div><MapPin aria-hidden="true"/><div><dt>Location</dt><dd>Kalmunai, Sri Lanka</dd></div></div>
+                  <div><Clock aria-hidden="true"/><div><dt>Business hours</dt><dd>Mon – Sat: 10:00 AM – 6:00 PM<br/>Sunday: Closed</dd></div></div>
+                  <div><Phone aria-hidden="true"/><div><dt>Phone / WhatsApp</dt><dd><a href={`tel:${BUSINESS_PHONE}`}>+94 740 505 718</a></dd></div></div>
+                  <div><Mail aria-hidden="true"/><div><dt>Email</dt><dd><a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a></dd></div></div>
+                </dl>
+                <div className="twin-contact-links">
+                  <a href={`tel:${BUSINESS_PHONE}`}><Phone size={14} aria-hidden="true"/> Call now</a>
+                  <a href="https://www.facebook.com/share/1HiqFvUcWe/" target="_blank" rel="noopener noreferrer">Facebook <ArrowUpRight size={13} aria-hidden="true"/></a>
+                  <a href="https://www.instagram.com/twin_auto_traders" target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight size={13} aria-hidden="true"/></a>
+                  <a href="https://www.tiktok.com/@twin_auto_traders" target="_blank" rel="noopener noreferrer">TikTok <ArrowUpRight size={13} aria-hidden="true"/></a>
+                </div>
+              </section>
+              <section className="twin-contact-card twin-contact-map" aria-labelledby="map-heading">
+                <div className="twin-contact-map-header">
+                  <h2 id="map-heading"><MapPin size={16} aria-hidden="true"/> Find us</h2>
+                  <a href={MAP_URL} target="_blank" rel="noopener noreferrer">Open Maps <ArrowUpRight size={15} aria-hidden="true"/></a>
+                </div>
+                {MAP_EMBED ? (
+                  <iframe title="Map of Kalmunai, Sri Lanka" src={MAP_EMBED} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"/>
+                ) : (
+                  <a className="twin-contact-map-fallback" href={MAP_URL} target="_blank" rel="noopener noreferrer">
+                    <MapPin size={30} aria-hidden="true"/>
+                    <strong>Kalmunai, Sri Lanka</strong>
+                    <span>View location in Google Maps <ArrowUpRight size={14} aria-hidden="true"/></span>
+                  </a>
+                )}
+                {MAP_EMBED && <p>Kalmunai, Sri Lanka</p>}
+              </section>
+            </aside>
           </div>
-        </section>
-
-        <section className="bg-background">
-          <div className="container mx-auto px-4 py-12">
-            <h2 className="font-heading text-2xl font-bold mb-6">Find Us</h2>
-            <div className="rounded-2xl overflow-hidden card-shadow" style={{ height: "400px" }}>
-              <iframe
-                title="Twin Auto Traders Location"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63398.89!2d81.8270!3d7.4148!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae63d5e0a1d37c5%3A0x8c0e3d68e9b8b8a0!2sKalmunai%2C%20Sri%20Lanka!5e0!3m2!1sen!2slk!4v1"
-                width="100%" height="100%" style={{ border: 0 }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-          </div>
-        </section>
+        </div>
       </main>
       <Footer />
-      <WhatsAppFloat />
     </div>
   );
 };

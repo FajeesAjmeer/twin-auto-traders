@@ -1,7 +1,8 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { useState } from "react";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import {
@@ -80,7 +81,37 @@ const specialServices = [
   },
 ];
 
+const brands = ["Toyota", "Honda", "Nissan", "Suzuki", "Mitsubishi", "Lexus", "Other"];
+const categories = ["Engine", "Brake", "Suspension", "Electrical", "Body Parts", "Accessories", "EV Components", "Other"];
+
 const Products = () => {
+  const [params, setParams] = useSearchParams();
+  const brand = brands.includes(params.get("brand") || "") ? params.get("brand")! : "";
+  const category = categories.includes(params.get("category") || "") ? params.get("category")! : "";
+  const update = (name: string, value: string) => {
+    const next = new URLSearchParams(params);
+    if (value) next.set(name, value); else next.delete(name);
+    setParams(next, { replace: true });
+  };
+  // Keep customer-entered details in component state, never in the page URL.
+  const [details, setDetails] = useState({ model: "", year: "", part: "", chassis: "" });
+  const changeDetail = (name: keyof typeof details, value: string) =>
+    setDetails(previous => ({ ...previous, [name]: value }));
+  const message = [
+    "Hi Twin Auto Traders, I'm looking for a spare part.",
+    brand && `Vehicle brand: ${brand}`,
+    details.model.trim() && `Model: ${details.model.trim()}`,
+    details.year.trim() && `Year: ${details.year.trim()}`,
+    category && `Part category: ${category}`,
+    details.part.trim() && `Part needed: ${details.part.trim()}`,
+    details.chassis.trim() && `Chassis no. / VIN: ${details.chassis.trim()}`,
+    "Please let me know availability and pricing."
+  ].filter(Boolean).join("\n");
+
+  const sendEnquiry = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+  };
   usePageMeta({
     title: "Products & Services | Twin Auto Traders",
     description:
@@ -107,6 +138,19 @@ const Products = () => {
                 accessories, and services designed to keep your vehicle running
                 smoothly.
               </p>
+            </div>
+            <div className="twin-enquiry">
+              <h2>Find your part</h2>
+              <p>Enter the details you know to prepare a WhatsApp enquiry. Our team will confirm fitment, pricing and availability.</p>
+              <form className="twin-enquiry-controls" onSubmit={sendEnquiry}>
+                <label>Vehicle brand<select value={brand} onChange={e=>update("brand", e.target.value)}><option value="">Any brand</option>{brands.map(b=><option key={b}>{b}</option>)}</select></label>
+                <label>Model<input type="text" value={details.model} onChange={e=>changeDetail("model",e.target.value)} placeholder="e.g. Toyota Aqua" maxLength={80}/></label>
+                <label>Year<input type="text" value={details.year} onChange={e=>changeDetail("year",e.target.value)} placeholder="e.g. 2018" inputMode="numeric" pattern="[0-9]{4}" title="Enter a four-digit model year" maxLength={4}/></label>
+                <label>Part category<select value={category} onChange={e=>update("category",e.target.value)}><option value="">Any category</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
+                <label>Part needed<input type="text" value={details.part} onChange={e=>changeDetail("part",e.target.value)} placeholder="e.g. Front brake pads" maxLength={200}/></label>
+                <label>Chassis no. / VIN (optional)<input type="text" value={details.chassis} onChange={e=>changeDetail("chassis",e.target.value)} placeholder="e.g. NHP10-XXXXXXX" maxLength={40}/></label>
+                <button type="submit" className="twin-action twin-primary"><WhatsAppIcon className="w-4 h-4"/> Request availability <ArrowRight size={16}/></button>
+              </form>
             </div>
           </div>
         </section>

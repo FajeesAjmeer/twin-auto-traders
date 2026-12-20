@@ -1,6 +1,5 @@
-import { ArrowRight, Settings, Disc, Waves, Zap, Sparkles, PaintBucket } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Settings, Disc, Waves, Zap, Sparkles, PaintBucket } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
 import Reveal from "@/components/motion/Reveal";
 import toyotaLogo from "@/assets/toyota-logo.webp";
 import hondaLogo from "@/assets/honda-logo.webp";
@@ -8,92 +7,50 @@ import nissanLogo from "@/assets/nissan-logo.webp";
 import suzukiLogo from "@/assets/suzuki-logo.webp";
 import mitsubishiLogo from "@/assets/mitsubishi-logo.webp";
 import lexusLogo from "@/assets/lexus-logo.webp";
+import brake from "@/assets/brake-detail.jpg";
+import gears from "@/assets/gear-detail.jpg";
+import rods from "@/assets/connecting-rod-detail.jpg";
 
 const brands = [
-  { name: "Toyota", logo: toyotaLogo },
-  { name: "Honda", logo: hondaLogo },
-  { name: "Nissan", logo: nissanLogo },
-  { name: "Suzuki", logo: suzukiLogo },
-  { name: "Mitsubishi", logo: mitsubishiLogo },
-  { name: "Lexus", logo: lexusLogo },
+  { name:"Toyota", logo:toyotaLogo }, { name:"Honda", logo:hondaLogo },
+  { name:"Nissan", logo:nissanLogo }, { name:"Suzuki", logo:suzukiLogo },
+  { name:"Mitsubishi", logo:mitsubishiLogo }, { name:"Lexus", logo:lexusLogo },
 ];
-
 const categories = [
-  { icon: Settings, name: "Engine" },
-  { icon: Disc, name: "Brake" },
-  { icon: Waves, name: "Suspension" },
-  { icon: Zap, name: "Electrical" },
-  { icon: PaintBucket, name: "Body Parts" },
-  { icon: Sparkles, name: "Accessories" },
+  {icon:Settings, name:"Engine"}, {icon:Disc, name:"Brake"},
+  {icon:Waves, name:"Suspension"}, {icon:Zap, name:"Electrical"},
+  {icon:PaintBucket, name:"Body Parts"}, {icon:Sparkles, name:"Accessories"},
+];
+const showcases = [
+  {name:"Engine components", category:"Engine", image:gears, alt:"Metallic gears and engine valves", description:"Maintenance, replacement and sourcing."},
+  {name:"Brake systems", category:"Brake", image:brake, alt:"Close-up of a machined brake rotor", description:"Brake components for your vehicle."},
+  {name:"Vehicle components", category:"Other", image:rods, alt:"Connecting rods and hardware", description:"Find the right part for your vehicle."},
 ];
 
-const JapaneseParts = () => {
-  return (
-    <section className="py-20 md:py-28 bg-background">
-      <div className="container mx-auto px-4">
-        {/* Header */}
-        <Reveal className="max-w-2xl mb-14">
-          <span className="text-primary font-semibold uppercase tracking-wider text-sm">
-            Japanese Vehicle Parts
-          </span>
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold mt-2 mb-4">
-            Genuine Parts for Every Japanese Brand
-          </h2>
-          <p className="text-muted-foreground text-lg">
-            We stock and import spare parts for the Japanese brands Sri Lankan
-            drivers trust most.
-          </p>
-        </Reveal>
-
-        {/* Brand Explorer */}
-        <Reveal delay={0.1} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-16">
-          {brands.map((brand) => (
-            <Link
-              key={brand.name}
-              to={`/products?brand=${encodeURIComponent(brand.name)}`}
-              className="group flex flex-col items-center justify-center gap-3 bg-card rounded-xl py-6 px-4 card-shadow hover:elevated-shadow border border-transparent hover:border-primary/40 transition-all duration-300"
-            >
-              <div className="w-full h-16 bg-white rounded-lg flex items-center justify-center p-3">
-                <img
-                  src={brand.logo}
-                  alt={`${brand.name} logo`}
-                  className="max-h-full max-w-full object-contain"
-                />
-              </div>
-              <span className="font-heading font-semibold text-foreground text-sm">
-                {brand.name}
-              </span>
-            </Link>
-          ))}
-        </Reveal>
-
-        {/* Featured Categories */}
-        <Reveal delay={0.15} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-12">
-          {categories.map((category) => (
-            <div
-              key={category.name}
-              className="flex items-center gap-3 bg-secondary/50 rounded-lg py-4 px-4"
-            >
-              <category.icon className="w-5 h-5 text-primary flex-shrink-0" />
-              <span className="text-sm font-medium text-foreground">
-                {category.name}
-              </span>
-            </div>
-          ))}
-        </Reveal>
-
-        {/* CTA */}
-        <div className="text-center">
-          <Button variant="hero" size="lg" asChild>
-            <Link to="/products">
-              Explore Japanese Parts
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </Button>
-        </div>
+const JapaneseParts = () => (
+  <section id="japanese-parts" className="twin-parts twin-section">
+    <div className="twin-shell">
+      <Reveal className="twin-section-heading">
+        <div><p className="twin-kicker">Parts & supply</p><h2>Find your next<br/><span className="twin-metal">essential part.</span></h2></div>
+        <p>From everyday maintenance to specialist components, explore the Japanese vehicle brands and part categories we support.</p>
+      </Reveal>
+      <div className="twin-showcases" aria-label="Featured automotive part categories">
+        {showcases.map((item,i)=><Reveal key={item.name} delay={i*0.07} className="twin-showcase-wrap">
+          <Link className="twin-showcase" to={item.category === "Other" ? "/products" : `/products?category=${encodeURIComponent(item.category)}`}>
+            <div className="twin-showcase-image"><img src={item.image} alt={item.alt} loading="lazy"/></div>
+            <div className="twin-showcase-body"><div><h3>{item.name}</h3><p>{item.description}</p></div><span className="twin-round-arrow"><ArrowUpRight size={20}/></span></div>
+          </Link>
+        </Reveal>)}
       </div>
-    </section>
-  );
-};
+      <Reveal className="twin-subheading"><h3>Shop by vehicle brand</h3><Link to="/products" className="twin-text-link">All brands <ArrowRight size={15}/></Link></Reveal>
+      <Reveal className="twin-brand-grid">
+        {brands.map(brand=><Link key={brand.name} to={`/products?brand=${encodeURIComponent(brand.name)}`} className="twin-brand-card"><img src={brand.logo} alt="" loading="lazy"/><span>{brand.name}</span><ArrowUpRight size={14}/></Link>)}
+      </Reveal>
+      <Reveal className="twin-category-grid">
+        {categories.map(category=><Link key={category.name} className="twin-category" to={`/products?category=${encodeURIComponent(category.name)}`}><category.icon size={18}/><span>{category.name}</span><ArrowUpRight size={14}/></Link>)}
+      </Reveal>
+    </div>
+  </section>
+);
 
 export default JapaneseParts;

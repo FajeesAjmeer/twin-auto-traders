@@ -1,0 +1,140 @@
+/* Twin's own graphite, alloy and electric-blue contact experience. */
+.twin-contact-page {
+  background: #0c1118;
+  color: #e4eaf2;
+  color-scheme: dark;
+}
+.twin-contact-main {
+  min-height: 100vh;
+  padding: 144px 0 76px;
+  background: radial-gradient(ellipse at 15% 7%, #1b293b 0, #111923 29%, #0c1118 65%);
+}
+.twin-contact-intro { margin: 0 0 42px; }
+.twin-contact-intro h1 {
+  margin: 0 0 16px;
+  font: 800 clamp(34px, 4vw, 54px)/1.12 var(--twin-display);
+  letter-spacing: -.055em;
+  color: #f8faff;
+}
+.twin-contact-intro h1 span { color: #b8c9dc; }
+.twin-contact-intro p {
+  max-width: 660px;
+  color: #b3c1d2;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.twin-contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.23fr) minmax(0, .87fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.twin-contact-card {
+  min-width: 0;
+  border: 1px solid #334052;
+  border-radius: 16px;
+  background: #121b26;
+  box-shadow: 0 16px 42px #03070d40;
+}
+.twin-contact-form-card { padding: clamp(24px, 3vw, 42px); border-top: 2px solid #649ce0; }
+.twin-contact-card h2 { color: #f3f7fc; font: 750 23px/1.25 var(--twin-display); letter-spacing: -.025em; }
+.twin-contact-note { display: flex; gap: 9px; align-items: center; margin: 10px 0 30px; color: #b1c0d1; line-height: 1.5; font-size: 13px; }
+.twin-contact-note svg { flex: none; color: #8bbdff; }
+.twin-contact-form { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 23px 16px; }
+.twin-contact-field { min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+.twin-contact-wide { grid-column: 1/-1; }
+.twin-contact-field label { font-size: 11px; font-weight: 700; color: #bfcede; letter-spacing: .105em; text-transform: uppercase; }
+.twin-contact-field label span { color: #90c3ff; }
+.twin-contact-field input, .twin-contact-field select, .twin-contact-field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  background: #0e1621;
+  border: 1px solid #394859;
+  border-radius: 8px;
+  padding: 13px 14px;
+  font: 400 14px/1.5 "Inter", system-ui, sans-serif;
+  color: #f0f5fa;
+  transition: border-color .18s, background .18s;
+}
+.twin-contact-field input, .twin-contact-field select { min-height: 49px; }
+.twin-contact-field textarea { min-height: 150px; resize: vertical; }
+.twin-contact-field input::placeholder, .twin-contact-field textarea::placeholder { color: #8395aa; opacity: 1; }
+.twin-contact-field select { padding-right: 24px; }
+.twin-contact-field :is(input, select, textarea):focus { outline: 2px solid #8abfff; outline-offset: 1px; border-color: #8abfff; background: #131f2d; }
+.twin-contact-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 4px; align-items: center; }
+.twin-contact-button {
+  min-height: 48px; padding: 12px 17px; border-radius: 9px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 13px; font-weight: 750; text-align: center; border: 1px solid transparent;
+  transition: background .18s, border-color .18s, transform .18s;
+}
+.twin-contact-button:hover { transform: translateY(-2px); }
+.twin-contact-submit { background: linear-gradient(105deg, #e0ebf8, #a3c8f7); color: #142439; }
+.twin-contact-submit:hover { background: #d6e9ff; }
+.twin-contact-chat { border-color: #526479; background: #1b2839; color: #edf5ff; }
+.twin-contact-chat:hover { background: #27394f; border-color: #90b7e8; }
+.twin-contact-aside { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.twin-contact-details { padding: 25px; }
+.twin-contact-list { display: grid; gap: 14px; margin: 20px 0; }
+.twin-contact-list > div { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; }
+.twin-contact-list > div > svg { width: 18px; height: 18px; color: #86baff; margin-top: 3px; }
+.twin-contact-list dt { color: #94a9be; font-size: 11px; letter-spacing: .075em; text-transform: uppercase; margin-bottom: 4px; font-weight: 650; }
+.twin-contact-list dd { font-size: 14px; line-height: 1.6; color: #e4ebf4; overflow-wrap: anywhere; }
+.twin-contact-list a:hover { color: #a4ceff; text-decoration: underline; }
+.twin-contact-links { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 18px; border-top: 1px solid #344253; }
+.twin-contact-links a { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #41546b; border-radius: 7px; font-size: 11px; font-weight: 650; padding: 8px 10px; color: #d3e2f3; }
+.twin-contact-links a:hover { border-color: #9fc8f9; color: #fff; background: #26374b; }
+.twin-contact-map { overflow: hidden; }
+.twin-contact-map-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 19px; }
+.twin-contact-map-header h2 { font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
+.twin-contact-map-header h2 svg { color: #86baff; }
+.twin-contact-map-header a { color: #a7ceff; display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; }
+.twin-contact-map-header a:hover { text-decoration: underline; }
+.twin-contact-map iframe { display: block; width: 100%; height: 220px; border: 0; background: #161f2b; filter: grayscale(1) invert(.88) hue-rotate(180deg) contrast(.96); }
+.twin-contact-map>p { color: #aebfd1; padding: 12px 19px; font-size: 12px; }
+.twin-contact-page .twin-footer { background: #0d141e; color: #e3ebf4; border-color: #334052; }
+.twin-contact-page .twin-footer .text-muted-foreground { color: #a7b7ca; }
+.twin-contact-page .twin-footer .bg-secondary { background: #1d2b3c; }
+.twin-contact-page .twin-footer .border-border { border-color: #334052; }
+.twin-contact-page .twin-footer a:hover { color: #a6ccff; }
+.twin-contact-page .twin-mobile-nav { background: #141d29; border-color: #405068; color: #e8f1fc; }
+.twin-contact-page .twin-mobile-nav a:hover, .twin-contact-page .twin-mobile-nav a[aria-current] { background: #26374b; }
+@media (max-width: 960px) {
+  .twin-contact-layout { grid-template-columns: minmax(0, 1fr); }
+  .twin-contact-aside { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
+}
+@media (max-width: 650px) {
+  .twin-contact-main { padding: 106px 0 48px; }
+  .twin-contact-intro { margin-bottom: 27px; }
+  .twin-contact-intro h1 { font-size: clamp(28px, 7.8vw, 40px); }
+  .twin-contact-intro p { font-size: 14px; }
+  .twin-contact-form, .twin-contact-aside { grid-template-columns: minmax(0,1fr); }
+  .twin-contact-form-card, .twin-contact-details { padding: 22px 18px; }
+  .twin-contact-form { gap: 18px; }
+  .twin-contact-actions { flex-direction: column; align-items: stretch; }
+  .twin-contact-field input, .twin-contact-field select, .twin-contact-field textarea { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .twin-contact-button { transition: none; }
+  .twin-contact-button:hover { transform: none; }
+}
+
+
+.twin-contact-map-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 220px;
+  gap: 10px;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 42%, #263d58, #111a27 76%);
+  border-top: 1px solid #334052;
+  color: #edf5ff;
+}
+.twin-contact-map-fallback > svg { color: #8bbdff; }
+.twin-contact-map-fallback strong { font-weight: 750; font-size: 16px; }
+.twin-contact-map-fallback span { color: #a7ceff; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+.twin-contact-map-fallback:hover span { text-decoration: underline; }

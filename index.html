@@ -73,9 +73,122 @@
         ]
       }
     </script>
+    <!-- Critical startup styling: shown immediately, before the app bundle loads. -->
+    <link rel="preload" href="/startup-inter.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: "Twin Startup";
+        src: url("/startup-inter.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      html.twin-startup-pending { overflow: hidden; background: #080a0d; }
+      #twin-startup {
+        position: fixed; inset: 0; z-index: 9999; display: grid;
+        place-items: center; background: radial-gradient(ellipse at 50% 46%, #10151c 0%, #090b0f 43%, #080a0d 100%);
+        color: #e7ecf3; opacity: 1; visibility: visible;
+        transition: opacity 200ms ease, visibility 200ms ease;
+      }
+      #twin-startup.twin-startup-exit { opacity: 0; visibility: hidden; pointer-events: none; }
+      .twin-startup-center {
+        display: grid; justify-items: center; gap: 25px;
+        width: min(900px, calc(100% - 32px)); text-align: center;
+      }
+      .twin-startup-wordmark {
+        margin: 0; white-space: nowrap;
+        font-family: "Twin Startup", Inter, Arial, sans-serif;
+        font-size: clamp(16px, 4.4vw, 37px);
+        font-weight: 700; line-height: 1.2;
+        letter-spacing: .27em; padding-left: .27em;
+        color: #e4eaf0; background: linear-gradient(105deg, #fcfdff 8%, #b9c5d3 53%, #eef3fa 100%);
+        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        animation: twin-startup-appear 180ms ease both;
+      }
+      .twin-startup-tagline {
+        margin: -14px 0 0;
+        color: #b6c2d1;
+        font-family: "Twin Startup", Inter, Arial, sans-serif;
+        font-size: clamp(10px, 2.7vw, 13px);
+        font-weight: 400; letter-spacing: .09em; line-height: 1.5;
+        text-align: center;
+        animation: twin-startup-appear 180ms 30ms ease both;
+      }
+      .twin-startup-track {
+        position: relative; height: 2px; overflow: hidden;
+        width: min(220px, 46vw); background: #303a47; border-radius: 99px;
+      }
+      .twin-startup-track::after {
+        content: ""; position: absolute; top: 0; bottom: 0; width: 45%;
+        border-radius: inherit; background: linear-gradient(90deg, #526f95, #c0d8fa, #7cb4fe);
+        animation: twin-startup-sweep 550ms ease-in-out infinite;
+      }
+      @keyframes twin-startup-appear { from { opacity: .1; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes twin-startup-sweep { from { transform: translateX(-105%); } to { transform: translateX(325%); } }
+      .twin-startup-fallback { color: #d8e2ee; background: #10151c; padding: 24px; margin: 0; text-align: center; font: 15px/1.6 system-ui, sans-serif; }
+      @media (max-width: 350px) {
+        .twin-startup-wordmark { font-size: 15px; letter-spacing: .22em; padding-left: .22em; }
+        .twin-startup-center { gap: 20px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #twin-startup { transition: none; }
+        .twin-startup-wordmark, .twin-startup-tagline, .twin-startup-track::after { animation: none; }
+        .twin-startup-track::after { left: 0; width: 100%; }
+      }
+    </style>
   </head>
   <body>
+    <div id="twin-startup" role="status" aria-label="Loading Twin Auto Traders">
+      <div class="twin-startup-center" aria-hidden="true">
+        <p class="twin-startup-wordmark">TWIN AUTO TRADERS</p>
+        <p class="twin-startup-tagline">Driven by trust, powered by quality</p>
+        <div class="twin-startup-track"></div>
+      </div>
+    </div>
     <div id="root"></div>
+    <script>
+      // Prevent clicks/scrolling through the startup overlay. The independent
+      // deadline also guarantees the overlay cannot remain stuck if JS fails.
+      (() => {
+        const cover = document.getElementById("twin-startup");
+        const root = document.getElementById("root");
+        if (!cover || !root) return;
+        // Session storage survives refreshes without permanently disabling the
+        // introduction for visitors who return in a new browser session.
+        let seen = false;
+        try {
+          seen = sessionStorage.getItem("twin-startup-v5-seen") === "1";
+          sessionStorage.setItem("twin-startup-v5-seen", "1");
+        } catch {
+          // If storage is blocked, retain a short intro with the same deadline.
+        }
+        if (seen) {
+          cover.remove();
+        } else {
+          cover.dataset.started = String(performance.now());
+          document.documentElement.classList.add("twin-startup-pending");
+          root.inert = true;
+          root.setAttribute("aria-busy", "true");
+        }
+        setTimeout(() => {
+          cover.remove();
+          document.documentElement.classList.remove("twin-startup-pending");
+          root.inert = false;
+          root.removeAttribute("aria-busy");
+          // On either a first or repeat visit, a completely failed bundle
+          // must not leave an entirely blank page.
+          if (!root.hasChildNodes()) {
+            const message = document.createElement("p");
+            message.className = "twin-startup-fallback";
+            message.textContent = "The website could not load. Please refresh this page and try again.";
+            root.appendChild(message);
+          }
+        }, 2500);
+      })();
+    </script>
+    <noscript>
+      <style>#twin-startup { display: none !important; }</style>
+      <p class="twin-startup-fallback">Please enable JavaScript to view Twin Auto Traders.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

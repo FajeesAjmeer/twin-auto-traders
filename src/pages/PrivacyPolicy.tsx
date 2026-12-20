@@ -26,11 +26,11 @@ const PrivacyPolicy = () => {
                 Information We Collect
               </h2>
               <p>
-                When you use our Contact form, Review form, or message us on
-                WhatsApp, we collect the information you provide directly —
-                such as your name, phone number, email address, and the
-                content of your message. We do not collect this information
-                through any other means.
+                When you contact us by email or WhatsApp, we receive the details
+                you choose to send, such as your name, email, phone number,
+                message, and any vehicle model, part or chassis details.
+                The website's enquiry forms prepare a message for you to
+                review and send through WhatsApp or your email application.
               </p>
             </section>
 
@@ -51,9 +51,9 @@ const PrivacyPolicy = () => {
                 Customer Reviews
               </h2>
               <p>
-                If you submit a review through our Review form, your name,
-                rating, and review text may be displayed publicly on our
-                website after approval.
+                Approved customer reviews may be displayed publicly on our
+                website. If no approved reviews are available, the review
+                section is not shown.
               </p>
             </section>
 
@@ -63,7 +63,7 @@ const PrivacyPolicy = () => {
               </h2>
               <p>
                 Our website may use third-party services (such as WhatsApp
-                for messaging, and review display widgets) that have their
+                for messaging, Supabase for review display, and Google Maps for location links or embeds) that have their
                 own privacy policies governing how they handle your data.
               </p>
             </section>

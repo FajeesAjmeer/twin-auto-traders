@@ -1,102 +1,23 @@
-import { Shield, Clock, Award, Truck } from "lucide-react";
+import { Shield, Clock, Award, Truck, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import Reveal from "@/components/motion/Reveal";
-
+import inspection from "@/assets/quality-inspection.webp";
 const features = [
-  {
-    icon: Shield,
-    title: "Quality Guaranteed",
-    description:
-      "All parts are thoroughly inspected and tested for quality assurance.",
-  },
-  {
-    icon: Clock,
-    title: "Quick Service",
-    description:
-      "Fast processing and delivery to get you back on the road quickly.",
-  },
-  {
-    icon: Award,
-    title: "Expert Team",
-    description:
-      "Our experienced staff can help you find the right parts for your vehicle.",
-  },
-  {
-    icon: Truck,
-    title: "Wide Selection",
-    description:
-      "Extensive inventory of parts for various vehicle makes and models.",
-  },
+  {icon:Shield,title:"Quality guaranteed",description:"All parts are thoroughly inspected and tested for quality assurance."},
+  {icon:Clock,title:"Quick service",description:"Fast processing and delivery to help you get back on the road."},
+  {icon:Award,title:"Expert team",description:"Our experienced staff can help find the right parts for your vehicle."},
+  {icon:Truck,title:"Wide selection",description:"Parts for a variety of vehicle makes and models."},
 ];
-
-const WhyChooseUs = () => {
-  return (
-    <section className="py-20 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Content */}
-          <Reveal>
-            <span className="text-primary font-semibold uppercase tracking-wider text-sm">
-              Why Choose Us
-            </span>
-            <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-2 mb-6">
-              Your Trusted Partner in Auto Parts
-            </h2>
-            <p className="text-muted-foreground text-lg mb-8">
-              As a growing name in the automotive industry, we've built our
-              reputation on quality products and exceptional customer
-              service.
-            </p>
-
-            <div className="grid sm:grid-cols-2 gap-6">
-              {features.map((feature, index) => (
-                <Reveal key={index} delay={0.1 + index * 0.08} className="flex gap-4">
-                  <div className="w-12 h-12 bg-primary/20 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <feature.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-heading text-lg font-semibold text-foreground mb-1">
-                      {feature.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground">
-                      {feature.description}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </Reveal>
-
-          {/* Visual */}
-          <Reveal delay={0.15} className="relative">
-            <div className="aspect-square bg-gradient-to-br from-[#bebebe] to-[#e0e0e0] rounded-2xl p-8 flex items-center justify-center">
-              <div className="text-center">
-                <div className="font-heading text-7xl md:text-8xl font-bold text-primary mb-4">
-                  1+
-                </div>
-                <div className="text-xl text-foreground font-medium">
-                  Years of Excellence
-                </div>
-                <div className="mt-6 flex justify-center gap-8">
-                  <div>
-                    <div className="font-heading text-2xl font-bold text-primary">
-                      100%
-                    </div>
-                    <div className="text-sm text-muted-foreground">Quality</div>
-                  </div>
-                  <div>
-                    <div className="font-heading text-2xl font-bold text-primary">
-                      24/7
-                    </div>
-                    <div className="text-sm text-muted-foreground">Support</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
+const WhyChooseUs = () => (
+  <section className="twin-section twin-quality">
+    <div className="twin-shell twin-quality-grid">
+      <Reveal className="twin-quality-image"><img src={inspection} alt="Illustrative automotive quality inspection using a digital caliper and brake disc" loading="lazy"/><div><strong>Built around quality.</strong><span>Japanese vehicle parts and specialist sourcing</span></div></Reveal>
+      <div>
+        <Reveal><p className="twin-kicker">Why Twin Auto Traders</p><h2>Confidence<br/>in every mile.</h2><p className="twin-quality-intro">Your trusted partner for automotive parts and specialist sourcing in Sri Lanka.</p></Reveal>
+        <div className="twin-feature-list">{features.map((feature,i)=><Reveal key={feature.title} delay={i*.06} className="twin-feature"><feature.icon size={23} strokeWidth={1.6}/><div><h3>{feature.title}</h3><p>{feature.description}</p></div></Reveal>)}</div>
+        <Link to="/about" className="twin-text-link">More about us <ArrowUpRight size={17}/></Link>
       </div>
-    </section>
-  );
-};
-
+    </div>
+  </section>
+);
 export default WhyChooseUs;

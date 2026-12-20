@@ -1,148 +1,56 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Pause, Play } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
+import { useEffect, useRef, useState } from "react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
-
-const WHATSAPP_NUMBER = "94740505718";
+import poster from "@/assets/hero-bg-frame.jpg";
 
 const Hero = () => {
-  const [videoFailed, setVideoFailed] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [reduce, setReduce] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setPrefersReducedMotion(mediaQuery.matches);
-    const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
-    mediaQuery.addEventListener("change", handler);
-    return () => mediaQuery.removeEventListener("change", handler);
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = (e: MediaQueryListEvent) => setReduce(e.matches);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
   }, []);
 
-  const showVideo = !videoFailed && !prefersReducedMotion;
+  const toggleVideo = () => {
+    if (video.current?.paused) void video.current.play().catch(() => setPlaying(false));
+    else video.current?.pause();
+  };
 
   return (
-    <section className="relative min-h-[90vh] md:min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background: solid placeholder that fades into the video once it's ready.
-          No fallback image file needed — pure CSS/code. */}
-      <div className="absolute inset-0 bg-gradient-to-br from-secondary to-background">
-        {showVideo && (
-          <video
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
-              videoReady ? "opacity-100" : "opacity-0"
-            }`}
-            src="/hero-video.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            // @ts-expect-error -- fetchPriority is valid HTML but not yet in React's TS types
-            fetchpriority="high"
-            onCanPlay={() => setVideoReady(true)}
-            onError={() => setVideoFailed(true)}
-          />
+    <section className="twin-hero-full" aria-labelledby="hero-title">
+      <div className="twin-cinematic">
+        <img className="twin-cinematic-poster" src={poster} alt="" fetchPriority="high"/>
+        {!reduce && !failed && (
+          <video ref={video} className="twin-cinematic-video" src="/hero-video.mp4"
+            autoPlay muted loop playsInline preload="metadata" poster={poster} aria-hidden="true"
+            onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)}
+            onError={()=>{setFailed(true);setPlaying(false);}}/>
         )}
-        {/* No full-bleed overlay — the video should be fully visible.
-            Text readability is handled by the frosted-glass panel below instead. */}
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 py-24 md:py-0">
-        <div className="max-w-2xl bg-background/75 backdrop-blur-md border border-border/40 rounded-2xl md:rounded-3xl p-6 sm:p-10 md:p-12 shadow-2xl">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/20 border border-primary/30 rounded-full mb-6 animate-fade-in">
-            <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-            <span className="text-sm font-medium text-foreground">
-              Trusted Japanese Auto Parts Supplier
-            </span>
-          </div>
-
-          {/* Heading */}
-          <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 animate-slide-up">
-            Twin Auto <span className="text-gradient">Traders</span>
-          </h1>
-
-          {/* Brand positioning line */}
-          <p
-            className="text-xl md:text-2xl text-foreground/90 mb-4 animate-slide-up"
-            style={{ animationDelay: "0.1s" }}
-          >
-            Japanese Vehicle Parts Today. Electric Mobility Tomorrow.
-          </p>
-
-          {/* Description */}
-          <p
-            className="text-lg text-muted-foreground mb-8 max-w-xl animate-slide-up"
-            style={{ animationDelay: "0.2s" }}
-          >
-            Your one-stop destination for genuine Japanese car parts,
-            electric vehicle components, and premium vehicle accessories.
-          </p>
-
-          {/* CTA Buttons */}
-          <div
-            className="flex flex-wrap gap-4 animate-slide-up"
-            style={{ animationDelay: "0.3s" }}
-          >
-            <Button variant="hero" size="xl" asChild>
-              <Link to="/products">
-                Browse Parts
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-            </Button>
-            <Button variant="heroOutline" size="xl" asChild>
-              <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                  "Hi, I'm looking for a spare part."
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsAppIcon className="w-5 h-5" />
-                Request a Part
-              </a>
-            </Button>
-          </div>
-
-          {/* Stats */}
-          <div
-            className="flex flex-wrap gap-8 mt-12 pt-6 border-t border-border animate-fade-in"
-            style={{ animationDelay: "0.5s" }}
-          >
-            <div>
-              <div className="font-heading text-3xl md:text-4xl font-bold text-primary">
-                1+
-              </div>
-              <div className="text-sm text-muted-foreground">
-                Years Experience
-              </div>
-            </div>
-            <div>
-              <div className="font-heading text-3xl md:text-4xl font-bold text-primary">
-                300+
-              </div>
-              <div className="text-sm text-muted-foreground">
-                Parts in Stock
-              </div>
-            </div>
-            <div>
-              <div className="font-heading text-3xl md:text-4xl font-bold text-primary">
-                500+
-              </div>
-              <div className="text-sm text-muted-foreground">
-                Happy Customers
-              </div>
-            </div>
+        <div className="twin-cinematic-overlay" aria-hidden="true"/>
+        <div className="twin-cinematic-content">
+          <h1 id="hero-title">TWIN AUTO <span>TRADERS</span></h1>
+          <p className="twin-cinematic-description">Japanese vehicle parts, premium accessories and future mobility solutions.</p>
+          <div className="twin-cinematic-actions">
+            <Link to="/products" className="twin-cinematic-button twin-cinematic-primary">Explore Parts <ArrowUpRight aria-hidden="true" size={20}/></Link>
+            <a href="https://wa.me/94740505718?text=Hi%2C%20I%27m%20looking%20for%20a%20spare%20part." target="_blank" rel="noopener noreferrer" className="twin-cinematic-button twin-cinematic-secondary"><WhatsAppIcon className="w-[19px] h-[19px]"/> Request Part <ArrowUpRight size={17} aria-hidden="true"/></a>
           </div>
         </div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <div className="w-6 h-10 border-2 border-muted-foreground/50 rounded-full flex justify-center pt-2">
-          <div className="w-1.5 h-3 bg-primary rounded-full" />
+        <div className="twin-cinematic-bottom">
+          <a href="#japanese-parts" className="twin-cinematic-discover"><ArrowDown size={17} aria-hidden="true"/> Discover our range</a>
+          {!reduce && !failed && <button type="button" className="twin-cinematic-control" onClick={toggleVideo} aria-label={playing ? "Pause product video" : "Play product video"}>{playing ? <Pause size={17}/> : <Play size={17}/>}</button>}
         </div>
+      </div>
+      <div className="twin-hero-facts" aria-label="Company figures">
+        <div><strong>300+</strong><span>Parts in stock</span></div>
+        <div><strong>500+</strong><span>Happy customers</span></div>
+        <div><strong>1+</strong><span>Years of experience</span></div>
+        <div className="twin-facts-location"><span>All island supply</span><Link to="/contact"><strong>All over Sri Lanka <ArrowUpRight size={17} aria-hidden="true"/></strong></Link></div>
       </div>
     </section>
   );
